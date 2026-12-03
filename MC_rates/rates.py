@@ -292,6 +292,8 @@ class MCRates:
             q = np.concat([self._calculate_m1_m2_q(x.mergers)[2] for x in self.bins]),
             t_delay = np.concat([x.mergers.t_delay for x in self.bins]),
             channel = channel_data,
+            sep_at_rlo_1 = np.concat([x.mergers.sep_at_rlo_1 for x in self.bins]),
+            sep_at_rlo_2 = np.concat([x.mergers.sep_at_rlo_2 for x in self.bins]),
             # initial conditions
             m1_i = np.where(mass_ratio_reversal_data, _m2_init, _m1_init),
             m2_i = np.where(mass_ratio_reversal_data, _m1_init, _m2_init),
@@ -434,6 +436,8 @@ class MCRates:
                 "q": (["indices"], data["q"]),
                 "t_delay": (["indices"], data["t_delay"]),
                 "channel": (["indices"], data["channel"]),
+                "sep_at_rlo_1": (["indices"], data["sep_at_rlo_1"]),
+                "sep_at_rlo_2": (["indices"], data["sep_at_rlo_2"]),
                 # info on initial conditions
                 "m1_i": (["indices"], data["m1_i"]),
                 "m2_i": (["indices"], data["m2_i"]),
